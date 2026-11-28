@@ -1,0 +1,10 @@
+UTC 2026-11-28 10:23:33
+$ lake build Solution
+Build completed successfully (5452 jobs).
+$ lake env leanexport Solution -- not_green_85 > ../tool-work/solution.ndjson
+$ sha256sum ../tool-work/solution.ndjson
+ee86b04a18483d5bd486dabfd55c45a23db44979b8c473ae1d00ef955aa55ed9  ../tool-work/solution.ndjson
+$ lake env con-ron --jobs=2 --verified ../tool-work/solution.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 33117 declarations (--verified)
+Exit status: 0

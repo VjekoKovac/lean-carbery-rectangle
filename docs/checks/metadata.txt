@@ -1,0 +1,5 @@
+UTC 2026-11-28 10:24:44
+$ python3 scripts/check-metadata.py ../tool-work/palomar ../tool-work/formalization-schema
+formalization.yaml schema 99c678e569c7c4c0772db297c5ddd5e4c9b6322e: PASS
+Palomar metadata and provenance 952cc3697b3f335c6cc0c21932e55ee92921dd35: PASS
+Palomar Lean source format: PASS (14 files)

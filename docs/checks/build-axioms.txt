@@ -1,0 +1,13 @@
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lake --version
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+$ git -C .lake/packages/mathlib rev-parse HEAD
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+$ lake build
+Build completed successfully (5452 jobs).
+$ lake env lean Axioms.lean
+'Carbery.ordered_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carbery.grid_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carbery.manuscript_theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'not_green_85' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,26 @@
+Negative control for the local sandbox and three-axiom allowlist
+The control ran in a separate scratch package. The project proof files were not changed.
+
+$ cat Challenge.lean Solution.lean
+module
+public theorem carbery_comparator_control (n : Nat) : n + 0 = n := by sorry
+module
+public theorem carbery_comparator_control (n : Nat) : n + 0 = n := by sorry
+
+$ cat comparator.json
+{"challenge_module":"Challenge","solution_module":"Solution","theorem_names":["carbery_comparator_control"],"permitted_axioms":["propext","Classical.choice","Quot.sound"]}
+
+$ verification/host/run.sh lake comparator --config comparator.json
+Resolving dependencies
+Building Challenge
+⚠ [2/4] Replayed Challenge
+warning: Challenge.lean:2:15: declaration uses `sorry`
+Build completed successfully (4 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, carbery_comparator_control, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [2/4] Built Solution (177ms)
+warning: Solution.lean:2:15: declaration uses `sorry`
+Build completed successfully (4 jobs).
+error: Illegal axiom detected: 'sorryAx'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, carbery_comparator_control, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Exit status: 1

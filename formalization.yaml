@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "A counterexample to Carbery's rectangle problem"
+  authors: ["ChatGPT-6.2 Astra orchestrated by Vjekoslav Kovač"]
+  responsible_maintainers: ["Vjekoslav Kovač"]
+  license: "Apache-2.0"
+  description: >-
+    There is no real c>0 such that every nonempty set A⊆[0,1]² open in ℝ²
+    contains all four vertices (x₁,y₁), (x₂,y₁), (x₂,y₂), (x₁,y₂)
+    of an axis-parallel rectangle satisfying
+    |x₁−x₂|·|y₁−y₂| ≥ c·|A|², where |A| is planar Lebesgue measure.
+    For every integer m≥1 there exist n≥1, q=3ⁿ, and a nonempty finite
+    union E⊆(0,1)² of open squares of side q⁻² with |E|=m/q.
+    Every axis-parallel rectangle with vertices in E has area at most q⁻².
+    Writing M(E) for the supremum of these areas, with zero included,
+    M(E)/|E|² ≤ 1/m². The construction gives an ordered matrix of order
+    N=q² with exactly mq³ marked entries, mq in each row. For any four
+    marked corners in rows i,k and columns j,l the product
+    (|i−k|+1)(|j−l|+1) is at most N, including repeated indices.
+classification:
+  arxiv: ["math.CA", "math.CO"]
+  msc2020: ["28A75", "05B25"]
+sources:
+  - title: "A counterexample to Carbery's rectangle problem"
+    authors: ["Vjekoslav Kovač"]
+    contributors:
+      - name: "ChatGPT-6 Astra"
+        role: "Manuscript generation, as credited in the uploaded source"
+    type: "manuscript"
+    id: "SHA256:d05c3cd6c03076cfa391843b0a338286a6e67982ca9ca4d016a10a00fdf7e5ff"
+    location: "Theorem 1, its four-part proof, and the following ordered-matrix observation"
+    relationship: "formalizes"
+    note: "rectangle_problem_v0.tex, dated November 10, 2026"
+  - title: "100 open problems"
+    authors: ["Ben Green"]
+    type: "problem list"
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+    location: "Problem 85"
+    relationship: "background"
+  - title: "Multidimensional van der Corput and sublevel set estimates"
+    authors: ["Anthony Carbery", "Michael Christ", "James Wright"]
+    type: "article"
+    id: "doi:10.1090/S0894-0347-99-00309-4"
+    location: "Section 6, Problems 6.1–6.3"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/GreensOpenProblems/85.lean"
+    relationship: "adapts"
+    note: "The Formal Conjectures Authors supplied the positive statement. The challenge encloses its complete proposition in one negation. The construction and proof here follow the uploaded manuscript."
+status:
+  scope: "Green 85 disproof, Theorem 1 including its normalized supremum bound, and the ordered-matrix construction."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "not_green_85"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT-6.2 Astra"]
+      framework: "Codex Work Mode with independent AI reviews"
+      tool_setup: "Lean 4.36.0, pinned Mathlib, Lake Comparator and the axiom reports in Axioms.lean"
+      prompting_notes: "Prove the outer negation of the supplied Green 85 statement, follow the manuscript construction, restrict trusted axioms, and preserve a separately reviewed challenge."
+  notes: "Formalization credit as designated by Vjekoslav Kovač. The source manuscript separately credits ChatGPT-6 Astra."
+fidelity:
+  divergences: >-
+    The finite field tower is implemented with quadratic algebras. The final
+    ambient field includes one extra quadratic extension beyond the largest
+    selected field. The proof counts equivalent families of ternary words
+    using natural cardinalities. Both quantitative constants are preserved.
+review:
+  status: "Independent AI reviews of statement fidelity, construction, proof, and clarity. No human proof review is recorded."
+  reviewers: ["Separate Codex AI reviewers"]
+  notes: "See reviews/ for individual scopes and docs/verification.md for machine checks."
+alignment:
+  statements:
+    - {source: "Green, Problem 85, negative answer", lean: "not_green_85", module: "Solution", status: "proved"}
+    - {source: "Theorem 1, including the ratio", lean: "Carbery.manuscript_theorem_one", module: "Carbery.RectangleArea", status: "proved"}
+    - {source: "Theorem 1, pointwise rectangle bound", lean: "Carbery.grid_counterexample", module: "Carbery.Construction", status: "proved"}
+    - {source: "Ordered matrix after Theorem 1", lean: "Carbery.ordered_matrix", module: "Carbery.Construction", status: "proved"}
+acknowledgements: >-
+  The Mathlib community supplies the finite-field nonsquare theorem,
+  quadratic algebras, base-three coding, finite cardinal arithmetic, and
+  product Lebesgue measure. The Formal Conjectures Authors supplied the
+  positive statement. Repository organization follows the example of roos-j/lean-dfr.

@@ -1,0 +1,14 @@
+$ lake build Carbery.Grid Carbery.Order
+Build completed successfully (5255 jobs).
+$ lake env lean --stdin <<'LEAN'
+import Carbery.Grid
+import Carbery.Order
+#print axioms Carbery.Grid.area_le
+#print axioms Carbery.Grid.volume_region
+#print axioms Carbery.Order.high_block
+#print axioms Carbery.Order.low_block
+LEAN
+'Carbery.Grid.area_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carbery.Grid.volume_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carbery.Order.high_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carbery.Order.low_block' depends on axioms: [propext, Classical.choice, Quot.sound]
