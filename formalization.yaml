@@ -10,12 +10,13 @@ project:
     the supremum of areas of axis-parallel rectangles with all four vertices in
     E, with value zero if none exists. Let F(α) be the infimum of M(E) over
     these sets of area exactly α. There exist absolute constants C>0 and
-    0<δ≤1 such that for every real 0<α<δ, writing L=log(1/α),
-    α²/(2L+log L+C) ≤ F(α) ≤ Cα²/log(log L), with natural logarithms.
-    The upper estimate is realized as an inequality for an open set of each
-    prescribed density. In particular F(α)/α² tends to zero as α decreases
-    to zero, and no positive absolute multiple of |E|² guarantees a rectangle
-    of that area even for nonempty open subsets of the unit square.
+    0<δ≤1 such that for every real 0<α<δ,
+    α²/(2log(1/α)+log(log(1/α))+C) ≤ F(α) ≤ Cα²/log(log(log(1/α))), 
+    with natural logarithms.
+    In particular F(α)/α² tends to zero as α decreases
+    to zero, so no positive absolute multiple of |E|² guarantees a rectangle
+    of that area even for nonempty open subsets E of the unit square, 
+    disproving a conjecture of Carbery, Christ, and Wright.
 classification:
   arxiv: ["math.CA", "math.CO"]
   msc2020: ["28A75", "05B25"]
@@ -91,4 +92,3 @@ alignment:
 acknowledgements: >-
   Mathlib supplies Lebesgue and product integration, the field tower building
   blocks, coordinate equivalences, and proof-producing arithmetic tactics.
-  The repository organization follows roos-j/lean-dfr.
