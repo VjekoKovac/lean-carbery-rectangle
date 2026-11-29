@@ -13,8 +13,7 @@ the same place to invert this operation.
 @[expose] public section
 namespace Carbery.Schedule
 
-/-- Sum and residual determine the column in a fixed row. This is the same
-coordinate equivalence as `Carbery.rowCoordinates` of the earlier construction. -/
+/-- The sum and residual determine the column in a fixed row. -/
 def columnCoordinates {F : Type*} [Field F] (p : F × F) : F × F ≃ F × F where
   toFun q := (p.1 + q.1, p.2 + q.2 - p.1*q.1)
   invFun z := (z.1-p.1, z.2+p.1*(z.1-p.1)-p.2)
