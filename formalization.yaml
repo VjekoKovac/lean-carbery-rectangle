@@ -44,9 +44,6 @@ sources:
     location: "Problem 85"
     relationship: "background"
 related_formalizations:
-  - id: "git:ed91428ee6b9ba907cb01c049c28c29b6e29a2b6"
-    relationship: "builds-on"
-    note: "Reuses the finite-field tower, digit ordering and real grid arguments of the earlier formalization. The present main theorem and revised construction are proved here."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/GreensOpenProblems/85.lean"
     relationship: "adapts"
     note: "The corollary not_green_85 negates the positive Lean proposition credited to The Formal Conjectures Authors."
