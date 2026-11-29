@@ -2,7 +2,7 @@
 version: "v0.4"
 project:
   name: "Nontrivial bounds for Carbery's rectangle problem"
-  authors: ["ChatGPT-6.2 Astra orchestrated by Vjekoslav Kovač"]
+  authors: ["Vjekoslav Kovač"]
   responsible_maintainers: ["Vjekoslav Kovač"]
   license: "Apache-2.0"
   description: >-
