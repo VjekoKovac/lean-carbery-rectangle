@@ -1,7 +1,7 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["not_green_85"],
+  "theorem_names": ["Carbery.rectangle_bounds"],
   "definition_names": [],
   "enable_nanoda": true,
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]

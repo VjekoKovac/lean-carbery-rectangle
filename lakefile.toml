@@ -1,6 +1,6 @@
 name = "carbery"
 version = "1.0.0"
-defaultTargets = ["Solution"]
+defaultTargets = ["Solution", "Carbery"]
 
 [[require]]
 name = "mathlib"

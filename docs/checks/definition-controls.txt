@@ -1,0 +1,33 @@
+Control M. Only the body of the selected Challenge definition is replaced with zero.
+--- Challenge.lean	2026-11-29 15:38:36.263037736 +0100
++++ ../tool-work/control-M/Challenge.lean	2026-11-29 15:43:38.718957207 +0100
+@@ -14,9 +14,7 @@
+ 
+ /-- Supremum of the supported axis-parallel rectangle areas, with zero included. -/
+ noncomputable def maxRectangleArea (E : Set (ℝ × ℝ)) : ℝ :=
+-  sSup (insert 0 {a | ∃ x₁ x₂ y₁ y₂ : ℝ,
+-    {(x₁,y₁),(x₂,y₁),(x₂,y₂),(x₁,y₂)} ⊆ E ∧
+-    a = |x₁ - x₂| * |y₁ - y₂|})
++  0
+ 
+ /-- The infimum for sets of exactly the specified Lebesgue area. -/
+ noncomputable def extremalArea (α : ℝ) : ℝ :=
+$ verification/host/run.sh lake comparator --config comparator.json --challenge-from-export ALTERED_CHALLENGE.ndjson --solution-from-export SOLUTION.ndjson
+error: Const does not match between challenge and target 'Carbery.maxRectangleArea'
+Exit status: 1
+Control F. Only the body of the selected Challenge definition is replaced with zero.
+--- Challenge.lean	2026-11-29 15:38:36.263037736 +0100
++++ ../tool-work/control-F/Challenge.lean	2026-11-29 15:43:38.719574426 +0100
+@@ -20,8 +20,7 @@
+ 
+ /-- The infimum for sets of exactly the specified Lebesgue area. -/
+ noncomputable def extremalArea (α : ℝ) : ℝ :=
+-  sInf {A | ∃ E : Set (ℝ × ℝ), NullMeasurableSet E volume ∧
+-    E ⊆ Icc 0 1 ×ˢ Icc 0 1 ∧ (volume E).toReal = α ∧ A = maxRectangleArea E}
++  0
+ 
+ /-- The two-sided bound in Theorem 1 of the November 29 manuscript. -/
+ theorem rectangle_bounds :
+$ verification/host/run.sh lake comparator --config comparator.json --challenge-from-export ALTERED_CHALLENGE.ndjson --solution-from-export SOLUTION.ndjson
+error: Const does not match between challenge and target 'Carbery.extremalArea'
+Exit status: 1

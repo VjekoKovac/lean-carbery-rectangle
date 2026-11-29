@@ -1,25 +1,26 @@
-# Verification record
+# Verification of the November 29 theorem
 
-This development uses Lean 4.36.0 (commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), Lake 5.0.0-src+611c117 and Mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The toolchain, Lake manifest and Checker configuration are committed.
+The target is `Carbery.rectangle_bounds` in [Solution.lean](../Solution.lean). It concerns the full infimum over Lebesgue-measurable sets of exactly the specified area. This is the two-sided theorem in *Nontrivial bounds for Carbery's rectangle problem*. The previous qualitative disproof has a separate derivation from the new upper bound in [Consequences.lean](../Carbery/Consequences.lean).
 
-| Check | Input and evidence |
+## Machine checks
+
+| Check performed | Recorded result |
 | --- | --- |
-| Statement fidelity | A separately assigned AI reviewer compared the requested proposition, the upstream Lean declaration and the uploaded paper. The complete positive proposition agrees after whitespace normalization. [Statement review](../reviews/statement-fidelity.md) |
-| Lean build and axioms | Lake built the named solution. All four audited theorems depend on exactly `propext`, `Classical.choice` and `Quot.sound`. The audit raises an error on any other axiom. [Commands and output](checks/build-axioms.txt) |
-| Main theorem, independent challenge | Lean Comparator exported Challenge and Solution separately, checked the theorem type and axiom permissions, and replayed the full proof. Both NanoDa and Lean's default kernel accepted it. The transcript includes hashes of both Lean entry points and the configuration. [Comparator output](checks/comparator.txt) |
-| Third checker for the main theorem | A separate con-ron replay in verified mode accepted 33,117 declarations. Its transcript records the export digest, worker count and exit status. [con-ron output](checks/con-ron.txt) |
-| Quantitative construction | Lean's default kernel independently replayed a joint export of the ordered-matrix theorem, the pointwise grid theorem and the manuscript's supremum theorem. [Commands and output](../verification/quantitative.log) |
-| Negative control | A separate, intentionally unfinished toy solution was rejected for `sorryAx`. [Output](checks/negative-control.txt) |
-| Palomar inputs | The pinned formalization.yaml v0.4 schema, the registry's metadata/provenance checks and its source-format checks passed. [Commands and output](checks/metadata.txt) |
-| GitHub workflow | The push-triggered workflow passed actionlint. Its verification script passed the Bash syntax check. [Workflow check](../verification/workflow-check.md) |
+| Lean build and transitive axiom audit | Lean 4.36.0 and its pinned Mathlib build the project. The ten printed reports cover both extrema, the set-level lower estimate, both bounds, the main theorem and corollaries. Every report lists exactly `propext`, `Classical.choice` and `Quot.sound`. [Transcript](checks/build-axioms.txt) |
+| Lean Comparator | The challenge and candidate are separate modules. Comparator matched the target declaration and its fixed dependencies, checked the permitted axioms, and replayed the exported proof with NanoDa and Lean's default kernel. Both accepted. [Transcript and source hashes](checks/comparator.txt) |
+| Definition controls | Replacing the body of $M$ by zero, while preserving its type, caused rejection for `Carbery.maxRectangleArea`. Changing $F$ similarly caused rejection for `Carbery.extremalArea`. In the configuration, `definition_names` is empty, so both definitions must match as dependencies of the theorem. [Changed definitions and results](checks/definition-controls.txt) |
+| Unproved-solution control | Submitting the unfinished specification as the candidate caused rejection for `sorryAx`. The sole `sorry` in the checked-in Lean sources is the challenge-only placeholder. [Transcript](checks/negative-control.txt) |
+| con-ron | A second export from the solution passed `con-ron --verified` with two workers, accepting 44,001 declarations. [Export digest and transcript](checks/con-ron.txt) |
+| Palomar inputs | The pinned v0.4 metadata schema, registry provenance and Lean source-format checks passed. [Transcript](checks/metadata.txt) |
+| Workflow | actionlint and Bash checked the push-triggered workflow and its verification script. [Transcript](checks/workflow.txt) |
 
-The axiom check covers the transitive proof dependencies. The sole `sorry` in the tracked Lean files is the placeholder in the separate `Challenge.lean` theorem. The solution imports the construction directly. Neither that placeholder nor a custom axiom or native computation oracle occurs in the audited proof closure. The numerical arguments work symbolically for every positive integer $m$. For example, `by decide` proves $1+1\ne 0$ in $\mathbf F_3$, and `omega`, `ring`, and `field_simp` produce proof terms for integer and field identities. A kernel-checked small example of the digit count is recorded in the [rounds review](../reviews/rounds-counting.md).
+The Lean toolchain commit is `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. Mathlib is pinned to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The numerical estimates, including the coefficient 2 in the lower denominator and the common choice $C=100000$, use proof-producing tactics and symbolic identities. The theorem has no native-execution trust dependency. The default build also checks the imported proof modules.
 
-## Reproduction
+## Reproduce the checks
 
-For a standard Linux host, follow the build commands in the [README](../README.md). The primary command is `lake comparator --config comparator.json`, using the Comparator shipped with the pinned Lean release. In the local verification environment the invocation used `verification/host/run.sh` to supply the filesystem view and an isolated network namespace needed by bubblewrap. [Local invocation](../verification/host/README.md)
+The [README](../README.md) gives the standard Linux commands. The pinned Lean release supplies Comparator, NanoDa and con-ron. The local Comparator transcript used a bubblewrap wrapper for this execution host's network-namespace setup. [Host details and attribution](../verification/host/README.md)
 
-To repeat the registry input checks with Python, PyYAML and jsonschema installed, use the pinned revisions below. The checker resolves the versioned schema files locally.
+The commands below repeat the input checks with Python, PyYAML and jsonschema installed. The checker resolves the versioned JSON schemas locally.
 
 ```bash
 git clone https://github.com/PalomarRegistry/PalomarSubmission ../PalomarSubmission
@@ -29,6 +30,8 @@ git -C ../formalization-schema checkout 99c678e569c7c4c0772db297c5ddd5e4c9b6322e
 python3 scripts/check-metadata.py ../PalomarSubmission ../formalization-schema
 ```
 
-## Review scope and publication
+## Independent AI reviews and scope
 
-The construction, counting, four-corners proof, coordinate order, grid geometry, and final assembly received [independent AI reviews](../reviews). Human sign-off and a hosted Palomar editorial decision are separate from these records. The main Comparator target is the exact Green 85 negation. The proof closure for the three quantitative declarations has its own replay, and their mathematical statements were checked against the source by AI review. A hosted GitHub run is identified by its commit and Actions run URL after publication.
+The [statement review](../reviews/revised-statement.md) checks the single universal constant, small-density quantifiers, completed measure, infimum, supremum and iterated logarithms against the uploaded manuscript. Separate authors reviewed the [Fubini identity](../reviews/overlap-identity.md), [lower estimates](../reviews/revised-lower-analysis.md), [density and row counts](../reviews/revised-selection.md), [upper construction](../reviews/revised-upper.md) and [interpolation](../reviews/revised-interpolation.md). These are AI reviews. Human mathematical sign-off has not been recorded.
+
+Comparator targeted the main theorem. The directional limit and Green 85 disproof were built and audited as additional corollaries. The source manuscript supplies two bounds with different logarithmic orders; a determination of the sharp asymptotic is outside its main theorem. Hosted GitHub Actions and Palomar's editorial decision have separate records from these local checks.

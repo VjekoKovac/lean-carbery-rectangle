@@ -10,3 +10,6 @@ bash -n scripts/verify.sh
 ```
 
 The registry verifier was inspected at [PalomarSubmission commit 952cc3697b3f335c6cc0c21932e55ee92921dd35](https://github.com/PalomarRegistry/PalomarSubmission/tree/952cc3697b3f335c6cc0c21932e55ee92921dd35). Its `scripts/verify_submission.py` accepts the fields used in `comparator.json`. The hosted verifier builds its own canonical Challenge and candidate Solution, then supplies both exports to the pinned toolchain's `lake comparator`. Its protected configuration enforces the published three-axiom policy, requires Lean and NanoDa, and the service separately attempts con-ron. The local workflow builds and exports through Comparator itself. The stored local replay and metadata results are distinct from a hosted registry verdict.
+
+The syntax checks were rerun for the revised theorem on 29 November 2026.
+[Command output](../docs/checks/workflow.txt).

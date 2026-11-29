@@ -1,22 +1,23 @@
-UTC 2026-11-28 10:22:01
+UTC 2026-11-29 14:44:00
 $ lean --version
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 $ lake --version
 Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
-$ sha256sum Challenge.lean Solution.lean comparator.json
-a0d919d4251e4fda0705344d4f6d9e031ee4e55d3e3869fc75dd8f03c9b2d41a  Challenge.lean
-3b9e75c49637938803483e5b853ff64d2c40c255d94f8de2472f4de3a8a0990c  Solution.lean
-199e604d65229975cdd4164589db0f3fc3c81d5837d6d5db19c1c20a8063b74f  comparator.json
+$ sha256sum Challenge.lean Solution.lean comparator.json Carbery/Extrema.lean
+3641fdd4f9923a48026802a29757e3582462ebc277810e4cf669b8be35ce8db1  Challenge.lean
+fd36d8d7c67e4707ecb9f2f69467ed675b96cc7cde740652d0bf0a0e03b9c294  Solution.lean
+60a0e744947f07e11b67ff113b97db0dcd996927e49676414232a10d64a02eac  comparator.json
+9716868e351b69e2e58096d921816f02acb43e5b06f8d5fe24dd18744b0cf6bd  Carbery/Extrema.lean
 $ verification/host/run.sh lake comparator --config comparator.json
 Resolving dependencies
 Building Challenge
-⚠ [5250/5252] Replayed Challenge
-warning: Challenge.lean:16:8: declaration uses `sorry`
+⚠ [5250/5252] Built Challenge (1.5s)
+warning: Challenge.lean:27:8: declaration uses `sorry`
 Build completed successfully (5252 jobs).
-Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, not_green_85, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Carbery.rectangle_bounds, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
 Building Solution
-Build completed successfully (5452 jobs).
-Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, not_green_85, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Build completed successfully (7206 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Carbery.rectangle_bounds, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
 Running nanoda kernel on solution
 nanoda kernel accepts the solution
 Running Lean default kernel on solution

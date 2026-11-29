@@ -115,12 +115,12 @@ private theorem scaled_width (hN : 0 < N) {i j : Fin N} {x y : ℝ}
 
 /-- The inclusive span bound on four matrix entries controls the area of
 every axis-parallel rectangle in the union, including degenerate rectangles. -/
-theorem area_le (hN : 0 < N) {S : Finset (Fin N × Fin N)}
+theorem scaled_area_le {B : ℝ} (hN : 0 < N) {S : Finset (Fin N × Fin N)}
     (hS : ∀ i k j l : Fin N, (i,j) ∈ S → (k,j) ∈ S → (k,l) ∈ S → (i,l) ∈ S →
-      span i.val k.val * span j.val l.val ≤ N)
+      (span i.val k.val : ℝ) * (span j.val l.val : ℝ) ≤ B)
     {x₁ x₂ y₁ y₂ : ℝ}
     (h : {(x₁,y₁), (x₂,y₁), (x₂,y₂), (x₁,y₂)} ⊆ region S) :
-    |x₁ - x₂| * |y₁ - y₂| ≤ 1 / (N : ℝ) := by
+    (|x₁ - x₂| * |y₁ - y₂|) * (N : ℝ)^2 ≤ B := by
   classical
   have mem {x y : ℝ} (hxy : (x,y) ∈ region S) :
       ∃ i j : Fin N, (i,j) ∈ S ∧ x ∈ band i ∧ y ∈ band j := by
@@ -134,17 +134,26 @@ theorem area_le (hN : 0 < N) {S : Finset (Fin N × Fin N)}
   obtain rfl := band_unique hN hx₂ hx₂'
   obtain rfl := band_unique hN hx₁ hx₁'
   obtain rfl := band_unique hN hy₂ hy₂'
-  have hs : ((span i.val k.val : ℕ) : ℝ) * (span j.val l.val : ℕ) ≤ N := by
-    exact_mod_cast hS i k j l hij hkj hkl hil
   have hn : (0 : ℝ) < N := by exact_mod_cast hN
   have hw := mul_le_mul (scaled_width hN hx₁ hx₂) (scaled_width hN hy₁ hy₂)
     (mul_nonneg (abs_nonneg _) hn.le) (Nat.cast_nonneg _)
-  apply (le_div_iff₀ hn).2
-  apply (mul_le_mul_iff_left₀ hn).mp
   calc
     _ = (|x₁ - x₂| * N) * (|y₁ - y₂| * N) := by ring
     _ ≤ _ := hw
-    _ ≤ _ := hs
-    _ = _ := by ring
+    _ ≤ _ := hS i k j l hij hkj hkl hil
+
+/-- Area bound for an inclusive span product bounded by the order of the grid. -/
+theorem area_le (hN : 0 < N) {S : Finset (Fin N × Fin N)}
+    (hS : ∀ i k j l : Fin N, (i,j) ∈ S → (k,j) ∈ S → (k,l) ∈ S → (i,l) ∈ S →
+      span i.val k.val * span j.val l.val ≤ N)
+    {x₁ x₂ y₁ y₂ : ℝ}
+    (h : {(x₁,y₁), (x₂,y₁), (x₂,y₂), (x₁,y₂)} ⊆ region S) :
+    |x₁ - x₂| * |y₁ - y₂| ≤ 1 / (N : ℝ) := by
+  have hn : (0 : ℝ) < N := by exact_mod_cast hN
+  have hb := scaled_area_le (B := (N : ℝ)) hN (fun i k j l a b c d => by
+    exact_mod_cast hS i k j l a b c d) h
+  apply (le_div_iff₀ hn).2
+  rw [pow_two, ← mul_assoc] at hb
+  exact (mul_le_mul_iff_left₀ hn).mp (by simpa using hb)
 
 end Carbery.Grid

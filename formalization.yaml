@@ -1,60 +1,61 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "A counterexample to Carbery's rectangle problem"
+  name: "Nontrivial bounds for Carbery's rectangle problem"
   authors: ["ChatGPT-6.2 Astra orchestrated by Vjekoslav Kovač"]
   responsible_maintainers: ["Vjekoslav Kovač"]
   license: "Apache-2.0"
   description: >-
-    There is no real c>0 such that every nonempty set A⊆[0,1]² open in ℝ²
-    contains all four vertices (x₁,y₁), (x₂,y₁), (x₂,y₂), (x₁,y₂)
-    of an axis-parallel rectangle satisfying
-    |x₁−x₂|·|y₁−y₂| ≥ c·|A|², where |A| is planar Lebesgue measure.
-    For every integer m≥1 there exist n≥1, q=3ⁿ, and a nonempty finite
-    union E⊆(0,1)² of open squares of side q⁻² with |E|=m/q.
-    Every axis-parallel rectangle with vertices in E has area at most q⁻².
-    Writing M(E) for the supremum of these areas, with zero included,
-    M(E)/|E|² ≤ 1/m². The construction gives an ordered matrix of order
-    N=q² with exactly mq³ marked entries, mq in each row. For any four
-    marked corners in rows i,k and columns j,l the product
-    (|i−k|+1)(|j−l|+1) is at most N, including repeated indices.
+    For a Lebesgue-measurable subset E of the closed unit square, let M(E) be
+    the supremum of areas of axis-parallel rectangles with all four vertices in
+    E, with value zero if none exists. Let F(α) be the infimum of M(E) over
+    these sets of area exactly α. There exist absolute constants C>0 and
+    0<δ≤1 such that for every real 0<α<δ, writing L=log(1/α),
+    α²/(2L+log L+C) ≤ F(α) ≤ Cα²/log(log L), with natural logarithms.
+    The upper estimate is realized as an inequality for an open set of each
+    prescribed density. In particular F(α)/α² tends to zero as α decreases
+    to zero, and no positive absolute multiple of |E|² guarantees a rectangle
+    of that area even for nonempty open subsets of the unit square.
 classification:
   arxiv: ["math.CA", "math.CO"]
   msc2020: ["28A75", "05B25"]
 sources:
-  - title: "A counterexample to Carbery's rectangle problem"
+  - title: "Nontrivial bounds for Carbery's rectangle problem"
     authors: ["Vjekoslav Kovač"]
     contributors:
       - name: "ChatGPT-6 Astra"
-        role: "Manuscript generation, as credited in the uploaded source"
+        role: "Manuscript generation, as credited in the source"
     type: "manuscript"
-    id: "SHA256:d05c3cd6c03076cfa391843b0a338286a6e67982ca9ca4d016a10a00fdf7e5ff"
-    location: "Theorem 1, its four-part proof, and the following ordered-matrix observation"
+    id: "SHA256:28c8769195323984eaea0a6c3026b6b247f28c787be318677eb0b8808de95b99"
+    location: "Theorem 1 in the introduction and its proofs in Sections 2 and 3"
     relationship: "formalizes"
-    note: "rectangle_problem_v0.tex, dated November 10, 2026"
+    note: "Uploaded rectangle_problem.tex, dated November 29, 2026."
+  - title: "Multidimensional van der Corput and sublevel set estimates"
+    authors: ["Anthony Carbery", "Michael Christ", "James Wright"]
+    id: "doi:10.1090/S0894-0347-99-00309-4"
+    type: "article"
+    location: "Section 6"
+    relationship: "background"
   - title: "100 open problems"
     authors: ["Ben Green"]
     type: "problem list"
     id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
     location: "Problem 85"
     relationship: "background"
-  - title: "Multidimensional van der Corput and sublevel set estimates"
-    authors: ["Anthony Carbery", "Michael Christ", "James Wright"]
-    type: "article"
-    id: "doi:10.1090/S0894-0347-99-00309-4"
-    location: "Section 6, Problems 6.1–6.3"
-    relationship: "background"
 related_formalizations:
+  - id: "git:ed91428ee6b9ba907cb01c049c28c29b6e29a2b6"
+    relationship: "builds-on"
+    note: "Reuses the finite-field tower, digit ordering and real grid arguments of the earlier formalization. The present main theorem and revised construction are proved here."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/GreensOpenProblems/85.lean"
     relationship: "adapts"
-    note: "The Formal Conjectures Authors supplied the positive statement. The challenge encloses its complete proposition in one negation. The construction and proof here follow the uploaded manuscript."
+    note: "The corollary not_green_85 negates the positive Lean proposition credited to The Formal Conjectures Authors."
 status:
-  scope: "Green 85 disproof, Theorem 1 including its normalized supremum bound, and the ordered-matrix construction."
+  scope: "Unconditional two-sided asymptotic bound for the completed Lebesgue-measurable infimum, open witnesses of exact area, right-hand limit and Green 85 disproof."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "not_green_85"
+    - declaration: "Carbery.rectangle_bounds"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -64,28 +65,30 @@ automation:
   methods:
     - method: "agent"
       models: ["ChatGPT-6.2 Astra"]
-      framework: "Codex Work Mode with independent AI reviews"
-      tool_setup: "Lean 4.36.0, pinned Mathlib, Lake Comparator and the axiom reports in Axioms.lean"
-      prompting_notes: "Prove the outer negation of the supplied Green 85 statement, follow the manuscript construction, restrict trusted axioms, and preserve a separately reviewed challenge."
-  notes: "Formalization credit as designated by Vjekoslav Kovač. The source manuscript separately credits ChatGPT-6 Astra."
+      framework: "Codex Work Mode, parallel proof construction and separate AI review"
+      tool_setup: "Lean 4.36.0, pinned Mathlib, Lake Comparator, NanoDa and con-ron; see docs/verification.md"
+      prompting_notes: "Formalize the revised manuscript's main theorem, including its exact extrema and constants, and independently check the public challenge and compiled proof."
+  notes: "Formalization credit as requested. The manuscript separately credits ChatGPT-6 Astra."
 fidelity:
   divergences: >-
-    The finite field tower is implemented with quadratic algebras. The final
-    ambient field includes one extra quadratic extension beyond the largest
-    selected field. The proof counts equivalent families of ternary words
-    using natural cardinalities. Both quantitative constants are preserved.
+    The proof splits the second overlap integral at √A and uses an integrable
+    logarithmic majorant, yielding α²≤A(log(1/A)+6). For L≥1 the lower
+    denominator has additive constant 10. In the upper proof a guaranteed
+    seed density brackets α, preserving both the ternary tower and the diagonal
+    copies. The main declaration can use C=100000 on both sides.
 review:
-  status: "Independent AI reviews of statement fidelity, construction, proof, and clarity. No human proof review is recorded."
+  status: "Independently AI-reviewed for statement fidelity, mathematical proof, and clarity. Human sign-off is not recorded."
   reviewers: ["Separate Codex AI reviewers"]
-  notes: "See reviews/ for individual scopes and docs/verification.md for machine checks."
+  notes: "See reviews/ and the local verification transcripts under docs/checks/."
 alignment:
+  namespace: "Carbery"
   statements:
-    - {source: "Green, Problem 85, negative answer", lean: "not_green_85", module: "Solution", status: "proved"}
-    - {source: "Theorem 1, including the ratio", lean: "Carbery.manuscript_theorem_one", module: "Carbery.RectangleArea", status: "proved"}
-    - {source: "Theorem 1, pointwise rectangle bound", lean: "Carbery.grid_counterexample", module: "Carbery.Construction", status: "proved"}
-    - {source: "Ordered matrix after Theorem 1", lean: "Carbery.ordered_matrix", module: "Carbery.Construction", status: "proved"}
+    - {source: "Theorem 1", lean: "Carbery.rectangle_bounds", module: "Solution", status: "proved"}
+    - {source: "Section 2, overlap estimate and logarithmic inversion", lean: "Carbery.lower_extremal", module: "Carbery.LowerExtremal", status: "proved"}
+    - {source: "Section 3, open examples for every small density", lean: "Carbery.upper_open", module: "Carbery.Upper", status: "proved"}
+    - {source: "Consequence following Theorem 1", lean: "Carbery.extremal_ratio_tendsto_zero", module: "Carbery.Consequences", status: "proved"}
+    - {source: "Green's open-set question", lean: "not_green_85", module: "Carbery.Consequences", status: "proved"}
 acknowledgements: >-
-  The Mathlib community supplies the finite-field nonsquare theorem,
-  quadratic algebras, base-three coding, finite cardinal arithmetic, and
-  product Lebesgue measure. The Formal Conjectures Authors supplied the
-  positive statement. Repository organization follows the example of roos-j/lean-dfr.
+  Mathlib supplies Lebesgue and product integration, the field tower building
+  blocks, coordinate equivalences, and proof-producing arithmetic tactics.
+  The repository organization follows roos-j/lean-dfr.
