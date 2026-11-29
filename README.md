@@ -6,7 +6,7 @@ The main theorem states that one absolute $C>0$ works on both sides of
 $\frac{\alpha^2}{2\log(1/\alpha)+\log\log(1/\alpha)+C}\le F(\alpha)\le \frac{C\alpha^2}{\log\log\log(1/\alpha)}$, 
 with natural logarithms. The proof works with $C=100000$. It constructs an open witness for each density in the stated range and proves $F(\alpha)/\alpha^2\to0$ as $\alpha\downarrow0$.
 
-**Formalization author** — ChatGPT-6.2 Astra orchestrated by Vjekoslav Kovač. The source manuscript, *Nontrivial bounds for Carbery's rectangle problem*, is dated November 29, 2026 and credits Vjekoslav Kovač using ChatGPT-6 Astra.
+**Formalization author** — Vjekoslav Kovač. He orchestrated the formalization using ChatGPT-6.2 Astra, which generated the Lean proofs. The source manuscript, *Nontrivial bounds for Carbery's rectangle problem*, is dated November 29, 2026 and credits Vjekoslav Kovač using ChatGPT-6 Astra.
 
 | Declaration | Content |
 | --- | --- |
